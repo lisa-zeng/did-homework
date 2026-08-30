@@ -91,3 +91,58 @@
 1. **R7 样本调整中 AI 删除了企业固定效应**：AI 认为"剔除电子行业后样本变了，固定效应可能不适用"。这是错误的——TWFE 的固定效应不依赖于样本组成，剔除行业不改变企业层面的异质性控制需求。通过 `git diff` 发现后立即还原。
 2. **Agent S4 第一版"全部排除"结论**：AI 写了"无明显残余威胁"，过度乐观。人工拒绝后要求 Agent 强制评估四类威胁。
 3. **论文初始版本措辞偏强**：AI 在稳健性小节中使用了"证明了平行趋势成立"的措辞。按 Agent S6 建议修改为"不拒绝平行趋势假设"。
+
+---
+
+## Git Diff 审查记录
+
+### 审查 1：R7 样本调整中的固定效应删除
+
+```
+$ git diff task-a-robustness -- scripts/robustness_checks.py
+-    model = smf.ols('log_tfp ~ digital + capital_intensity + export_share + soe + C(firm_id) + C(year)', data=df_sub)
++    model = smf.ols('log_tfp ~ digital + capital_intensity + export_share + soe + C(year)', data=df_sub)
+```
+**判断**：拒绝。AI 在剔除电子行业的子样本中删除了 `C(firm_id)` 企业固定效应。理由：样本缩减不改变企业异质性控制需求，删除固定效应会导致遗漏变量偏误。
+**处理**：还原为包含 `C(firm_id)` 的原始设定，重新运行。
+
+### 审查 2：Agent S4 残余威胁评估
+
+```
+$ git diff task-c-agent -- output/eval_robustness_report.md
+-## 4. 残余威胁
+-经过全部 11 项稳健性检验，所有检验均通过。主效应在各种设定下保持稳健，
+-无明显残余识别威胁。可以认为数字化转型对企业生产率的影响是可靠的。
++## 4. 残余威胁
++尽管 11 项稳健性检验总体支持主效应的稳定性，以下识别威胁仍未完全排除：
++1. 平行趋势的诊断局限性...
++2. 溢出效应...
++3. 选择偏误...
++4. 测量误差...
+```
+**判断**：接受第二版。第一版"全部排除"结论过度乐观，第二版强制评估四类威胁，符合研究规范。
+
+### 审查 3：数值一致性修复
+
+```
+$ git diff main -- output/eval_robustness_report.md
+-**DID 系数**（Stata，若可用）：τ ≈ 0.096（SE = 0.019，p < 0.001）
+-** 来源：`output/python_did_results.csv`、`output/stata_did_results.csv`
++**DID 系数**（Stata）：本项目未运行 Stata 回归，仅使用 Python 版结果
++- 来源：`output/python_did_results.csv`
+```
+**判断**：接受。本项目未运行 Stata 回归，旧版中的 Stata 数值（τ=0.096）来源于 demo-project，不属于本作业的实际运行结果。修复后仅报告 Python 版实际运行结果。
+
+---
+
+## 数据一致性校验记录
+
+所有稳健性检验的文档数值均已与 CSV 源文件交叉核对：
+
+| 文件 | 校验项 | 结果 |
+|:---|:---|:---|
+| robustness_summary.md | R1–R7, T1–T4 全部数值 | 与 CSV 一致 |
+| eval_robustness_report.md | 主结果、判定表、残余威胁引用 | 与 CSV 一致 |
+| prompts/robustness/R1.md–T4.md | 结果摘要数值 | 与 CSV 一致 |
+| paper/main.tex | 全部内嵌表格数值 | 与 CSV 一致 |
+| 纸质提交材料 | 识别目标、Prompt 示例 | 与 CSV 一致 |

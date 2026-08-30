@@ -9,8 +9,8 @@
 ## 1. 主结果
 
 - **DID 系数**（Python）：τ = 0.121（聚类标准误 0.005，t = 25.59，p < 0.001）
-- **DID 系数**（Stata，若可用）：τ ≈ 0.096（SE = 0.019，p < 0.001）
-- 来源：`output/python_did_results.csv`、`output/stata_did_results.csv`
+- **DID 系数**（Stata）：本项目未运行 Stata 回归，仅使用 Python 版结果
+- 来源：`output/python_did_results.csv`
 - 样本量：3,240 个观测值（360 家企业 × 9 年）
 - Python 估计量 τ = 0.121 在 1% 水平高度显著
 

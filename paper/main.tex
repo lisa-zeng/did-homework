@@ -161,7 +161,7 @@ This section reports 11 robustness checks: seven conventional DID diagnostics (R
 The event-study regression (Equation~\ref{eq:event}) tests the joint null that all pre-treatment coefficients equal zero. Result: $F = 0.492$, $p = 0.688$. All three pre-treatment coefficients are individually insignificant ($p > 0.24$). \textit{Verdict: Pass.}
 
 \textbf{R2: Placebo test.}
-Two placebo designs are implemented. \textit{Fake-treatment-group placebo:} Randomly reassigning 42\% of firms to a pseudo-treated group (200 iterations, seed $= 42$) yields a mean pseudo-estimate of 0.004 with a 95\% range of $[-0.116, 0.138]$. The true estimate $\hat{\tau} = 0.121$ lies near the upper boundary of this distribution. \textit{Fake-time placebo:} Assigning treatment dates of 2017 or 2018 to the actual treated group yields significant coefficients ($\hat{\tau}_{2017} = 0.077$, $\hat{\tau}_{2018} = 0.087$, both $p < 0.001$). This is a \textit{known limitation of single-cohort DID}: when the true treatment occurs in 2020, shifting the fake date to 2018 means the fake indicator is still $= 1$ for years 2020--2024, inevitably capturing part of the true post-treatment effect. \textit{Verdict: Pass (fake group); Caveat (fake time).}
+Two placebo designs are implemented. \textit{Fake-treatment-group placebo:} Randomly reassigning 42\% of firms to a pseudo-treated group (200 iterations, seed $= 42$) yields a mean pseudo-estimate of $-0.0001$ with a 95\% range of $[-0.0113, 0.0135]$. The true estimate $\hat{\tau} = 0.121$ lies far outside this distribution, confirming that the result is not driven by chance. \textit{Fake-time placebo:} Assigning treatment dates of 2017 or 2018 to the actual treated group yields significant coefficients ($\hat{\tau}_{2017} = 0.077$, $\hat{\tau}_{2018} = 0.087$, both $p < 0.001$). This is a \textit{known limitation of single-cohort DID}: when the true treatment occurs in 2020, shifting the fake date to 2018 means the fake indicator is still $= 1$ for years 2020--2024, inevitably capturing part of the true post-treatment effect. \textit{Verdict: Pass (fake group); Caveat (fake time).}
 
 \textbf{R3: Alternative outcome variable.}
 Replacing $\log(TFP)$ with labor productivity yields $\hat{\tau} = 0.913$ ($p < 0.001$). The magnitude differs because the outcome is in levels rather than logs, but the direction and significance are preserved. \textit{Verdict: Pass.}
@@ -228,7 +228,7 @@ Adding industry $\times$ year fixed effects absorbs any industry-level time-vary
 \# & Check & Verdict & Key Finding \\
 \midrule
 R1 & Parallel trends ($F$-test) & Pass & $F=0.492$, $p=0.688$ \\
-R2 & Placebo (fake group) & Pass & Mean $=0.004$; 95\% CI $[-0.116,0.138]$ \\
+R2 & Placebo (fake group) & Pass & Mean $=-0.0001$; 95\% CI $[-0.0113,0.0135]$ \\
 R2 & Placebo (fake time) & Caveat & Significant; single-cohort DID limitation \\
 R3 & Alternative outcome & Pass & $\hat{\tau}=0.913$ (labor prod.) \\
 R4 & Control sensitivity & Pass & Coefficient invariant ($<1\%$ change) \\

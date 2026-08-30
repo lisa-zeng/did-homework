@@ -18,8 +18,7 @@ Agent 在执行前需读取以下文件：
 
 | 文件 | 用途 |
 |:---|:---|
-| `output/stata_did_results.csv` | Stata 版主回归结果（若有） |
-| `output/python_did_results.csv` | Python 版主回归结果 |
+| `output/python_did_results.csv` | Python 版主回归结果（唯一基准来源） |
 | `output/robustness_summary.md` | 稳健性检验汇总表 |
 | `output/estimand.md` | 识别目标（处理组/对照组、估计量、识别假设） |
 | `output/` 下各检验 CSV/PNG | 各项检验的详细结果 |

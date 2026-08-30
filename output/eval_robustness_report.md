@@ -23,7 +23,7 @@
 | 检验 | 判定 | 依据 |
 |:---|:---:|:---|
 | R1 平行趋势正式检验 | ✅ 通过 | 处理前系数联合检验 F=0.492, p=0.688；各期系数不显著（p>0.24）；来源：`output/event_study_coefficients.csv` |
-| R2 安慰剂检验 | ⚠️ 警示 | 伪处理组均值=0.004，95% CI=[-0.116, 0.138]不含真实估计→通过；伪时间显著（fake_yr=2018: 0.087, p<0.001）→同步 DID 已知局限 |
+| R2 安慰剂检验 | ⚠️ 警示 | 伪处理组均值=-0.0001，95% CI=[-0.0113, 0.0135]不含真实估计→通过；伪时间显著（fake_yr=2018: 0.087, p<0.001）→同步 DID 已知局限 |
 | R3 替换结果变量 | ✅ 通过 | `labor_productivity` 替代 `log_tfp`，系数方向一致且显著；来源：`output/alt_outcome_results.csv` |
 | R4 改变控制变量 | ✅ 通过 | 无控制/满控制/加 firm_size，系数变化 <15%；来源：`output/alt_controls_results.csv` |
 | R5 改变聚类层级 | ✅ 通过 | industry 聚类（4 单元）SE=0.002, p<0.001；province（3 单元）SE=0.003, p<0.001；来源：`output/alt_cluster_results.csv` |

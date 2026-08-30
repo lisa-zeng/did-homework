@@ -1,0 +1,2 @@
+term,spec,estimate,std_error,t_value,p_value,n_obs
+digital,industry_year_fe,0.12060934188785666,0.004709443935586494,25.610102495643464,1.1773678490176798e-144,3240

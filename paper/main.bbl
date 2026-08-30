@@ -1,0 +1,42 @@
+\begin{thebibliography}{}
+
+\bibitem[Acemoglu and Restrepo, 2019]{AcemogluRestrepo2019}
+Acemoglu, D. and Restrepo, P. (2019).
+\newblock Automation and new tasks: How technology displaces and reinstates
+  labor.
+\newblock {\em Journal of Economic Perspectives}, 33(2):3--30.
+
+\bibitem[Agrawal et~al., 2019]{AgrawalGansGoldfarb2019}
+Agrawal, A., Gans, J.~S., and Goldfarb, A. (2019).
+\newblock Artificial intelligence: The ambiguous labor market impact of
+  automating prediction.
+\newblock {\em Journal of Economic Perspectives}, 33(2):31--50.
+
+\bibitem[Bertrand et~al., 2004]{BertrandDufloMullainathan2004}
+Bertrand, M., Duflo, E., and Mullainathan, S. (2004).
+\newblock How much should we trust differences-in-differences estimates?
+\newblock {\em The Quarterly Journal of Economics}, 119(1):249--275.
+
+\bibitem[Bloom et~al., 2012]{BloomSadunVanReenen2012}
+Bloom, N., Sadun, R., and Van~Reenen, J. (2012).
+\newblock Americans do it better: Us multinationals and the productivity
+  miracle.
+\newblock {\em American Economic Review}, 102(1):167--201.
+
+\bibitem[Callaway and Sant'Anna, 2021]{CallawaySantAnna2021}
+Callaway, B. and Sant'Anna, P. H.~C. (2021).
+\newblock Difference-in-differences with multiple time periods.
+\newblock {\em Journal of Econometrics}, 225(2):200--230.
+
+\bibitem[Goodman-Bacon, 2021]{GoodmanBacon2021}
+Goodman-Bacon, A. (2021).
+\newblock Difference-in-differences with variation in treatment timing.
+\newblock {\em Journal of Econometrics}, 225(2):254--277.
+
+\bibitem[Sun and Abraham, 2021]{SunAbraham2021}
+Sun, L. and Abraham, S. (2021).
+\newblock Estimating dynamic treatment effects in event studies with
+  heterogeneous treatment effects.
+\newblock {\em Journal of Econometrics}, 225(2):175--199.
+
+\end{thebibliography}

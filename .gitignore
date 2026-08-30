@@ -1,0 +1,26 @@
+# .gitignore for did-homework project
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# LaTeX compilation artifacts (keep only .tex, .bib, .pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/main_en_original.tex
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

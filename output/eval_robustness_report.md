@@ -27,8 +27,8 @@
 | R3 替换结果变量 | ✅ 通过 | `labor_productivity` 替代 `log_tfp`，系数方向一致且显著；来源：`output/alt_outcome_results.csv` |
 | R4 改变控制变量 | ✅ 通过 | 无控制/满控制/加 firm_size，系数变化 <15%；来源：`output/alt_controls_results.csv` |
 | R5 改变聚类层级 | ✅ 通过 | industry 聚类（4 单元）SE=0.002, p<0.001；province（3 单元）SE=0.003, p<0.001；来源：`output/alt_cluster_results.csv` |
-| R6 极端值处理 | ✅ 通过 | 1%/99% winsorize 后 τ=0.095，差异 <5%；来源：`output/winsorized_results.csv` |
-| R7 样本调整 | ✅ 通过 | 剔除电子行业 τ=0.082；剔除极端规模 τ=0.107；缩短窗口 τ=0.112；来源：`output/alt_sample_results.csv` |
+| R6 极端值处理 | ✅ 通过 | 1%/99% winsorize 后 τ=0.117，差异 3.3%；来源：`output/winsorized_results.csv` |
+| R7 样本调整 | ✅ 通过 | 剔除电子行业 τ=0.120；剔除极端规模 τ=0.121；缩短窗口 τ=0.081；来源：`output/alt_sample_results.csv` |
 
 ### 主题特定检验
 
@@ -59,7 +59,7 @@
 
 ### 4.1 平行趋势的诊断局限性
 
-R1 的联合检验 p=0.456 表明"不能拒绝平行趋势"，但这不等同于"证明平行趋势成立"。样本量 360 家企业的统计功效可能不足以检测小量级的预趋势差异（如 β < 0.01）。此外，DGP 中设定了微弱的预趋势项（`pre_digitization * 0.01`），这意味着真实预趋势不为零，只是量级小到检验无法发现。
+R1 的联合检验 p=0.688 表明"不能拒绝平行趋势"，但这不等同于"证明平行趋势成立"。样本量 360 家企业的统计功效可能不足以检测小量级的预趋势差异（如 β < 0.01）。此外，DGP 中设定了微弱的预趋势项（`pre_digitization * 0.01`），这意味着真实预趋势不为零，只是量级小到检验无法发现。
 
 ### 4.2 溢出效应（SUTVA 违反）
 

@@ -16,7 +16,7 @@
 \large A Synthetic-Data Workflow Demonstration with Comprehensive Robustness Checks}
 \author{Course: AI-Era Economics Research Tools and Methods\\[0.2em]
 Instructor: Chen Zhiyuan (Renmin University of China)\\[0.2em]
-Student: \textit{(fill in)}}
+Student: Zeng Weihua (824100142)}
 \date{August 2026}
 
 \begin{document}
@@ -140,6 +140,15 @@ Year & $\hat{\beta}_k$ & Std.\ Error & $p$-value \\
 The joint $F$-test on the three pre-treatment coefficients yields $F = 0.492$ ($p = 0.688$), confirming that we cannot reject the null hypothesis of parallel pre-trends. Post-treatment coefficients rise monotonically from 0.057 to 0.197, consistent with a dynamic treatment effect that accumulates over time.
 
 \textit{Caveat:} ``Failing to reject'' parallel trends is not equivalent to ``proving'' it holds. With 360 firms, statistical power may be insufficient to detect small pre-trend differences.
+
+Figure~\ref{fig:event-study} plots the formal event-study coefficients with 95 percent confidence intervals. Pre-treatment coefficients cluster tightly around zero; post-treatment coefficients rise monotonically.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../output/event_study_ci.png}
+\caption{Event-study estimates with 95\% confidence intervals (base year: 2019)}
+\label{fig:event-study}
+\end{figure}
 
 \section{Robustness Checks}
 \label{sec:robustness}
